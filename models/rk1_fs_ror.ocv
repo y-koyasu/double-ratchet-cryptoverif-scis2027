@@ -1,0 +1,317 @@
+(*
+   安全性要件：RK_1のFS（後の鍵の漏洩を禁止したRoR）
+   コラプトを許す時点：A0, A3, A4
+   A3, A4は、Aliceが受け取った公開鍵がBobの送ったg^{b1}と一致する場合に限る
+*)
+
+(* NS：セッション数
+   NC：1つのセッションで各当事者をコラプトする回数 *)
+param NS.
+param NC.
+
+(* 型
+   keyはRK・CK・MKの空間、ZはDHの指数、GはDHの群の元
+   kdfOutRK・kdfOutCKはKDFの出力（2つの鍵の組）
+   hashkeyRK・hashkeyCKはランダムオラクルを選ぶ鍵 *)
+type hashkeyRK [large, fixed].
+type hashkeyCK [large, fixed].
+type key [large, fixed].
+type kdfOutRK [large, fixed].
+type kdfOutCK [large, fixed].
+type Z [large, bounded].
+type G [large, bounded].
+
+(* DHの群は素数位数の群（DH_good_group）とし、GDH仮定をおく *)
+proba PGDH.
+proba PDistRerandom.
+expand DH_good_group(G, Z, g, exp, expPrime, mult).
+expand GDH(G, Z, g, exp, expPrime, mult, PGDH, PDistRerandom).
+
+(* KDF_RK(RK, dh)とKDF_CK(CK)はランダムオラクルとする
+   それぞれ、1回の呼び出しで2つの鍵を返す1つのランダムオラクルである
+   pairRKはKDF_RKの出力を(次のRK, CK)に分ける
+   pairCKはKDF_CKの出力を(次のCK, MK)に分ける *)
+expand ROM_hash_large_2(hashkeyRK, key, G, kdfOutRK, KdfRK, hashoracleRK, qHrk).
+expand ROM_hash_large_1(hashkeyCK, key, kdfOutCK, KdfCK, hashoracleCK, qHck).
+expand random_split_2(kdfOutRK, key, key, pairRK).
+expand random_split_2(kdfOutCK, key, key, pairCK).
+
+(* コラプトのオラクルが、返す値のない位置に入れる定数 *)
+const dummyKey: key.
+const dummyZ: Z.
+
+(* 安全性要件：RK_1のFS（後の鍵の漏洩を禁止したRoR）
+   チャレンジオラクルがrk1_fsに代入する鍵は、一様乱数と区別できない *)
+query secret rk1_fs.
+
+(* 証明の誘導 *)
+proof {
+    (* Bobが受け取った公開鍵がAliceの送ったg^{a1}と一致するかで場合分けする *)
+    insert before "dh1B: G <-" "find suchthat defined(pubA1[iS]) && pubA1B = pubA1[iS] then";
+    (* Aliceが受け取った公開鍵がBobの送ったg^{b1}と一致するかで場合分けする *)
+    insert before "dh2A: G <-" "find suchthat defined(pubB1[iS]) && pubB1A = pubB1[iS] then";
+    (* チャレンジの対象のセッションを推測する *)
+    guess iS;
+    (* secretのクエリに対してguessが加える補助のクエリ（findの分岐の一意性）を先に証明する *)
+    simplify;
+    success;
+    (* 条件が成り立つときには到達しないコラプトの分岐を取り除く *)
+    success simplify;
+    (* コラプトで漏れうる値を、チャレンジの対象のセッションとそれ以外とで別の名前に分ける *)
+    SArename rk0;
+    SArename rk1A;
+    SArename ck1_0A;
+    SArename ck1_1A;
+    SArename rk3A;
+    SArename ck2_0A;
+    SArename ck2_1A;
+    SArename ck3_0A;
+    SArename rk2B;
+    SArename ck1_0B;
+    SArename ck1_1B;
+    SArename ck2_0B;
+    SArename ck2_1B;
+    (* DH秘密鍵も同じように分ける
+       GDH仮定をチャレンジの対象のセッションのDH秘密鍵だけに適用するためである *)
+    SArename a1;
+    SArename b1;
+    SArename a2;
+    (* 使われない代入を取り除く *)
+    remove_assign useless;
+    (* KDF_RKにランダムオラクルの仮定を適用する（RK_1の秘匿性にKDF_CKは関わらない） *)
+    crypto rom(KdfRK);
+    (* ここまでの変換の後で、同じ手順をもう一度行う *)
+    simplify;
+    success;
+    success simplify;
+    (* チャレンジの対象のセッションのa1とb1の組にGDH仮定を適用する
+       a1_2とb1_3は、SArenameの後にCryptoVerifが付ける名前である *)
+    crypto gdh(exp) a1_2 b1_3;
+    (* ここまでの変換の後で、同じ手順をもう一度行う *)
+    simplify;
+    success;
+    success simplify;
+    (* 残りは自動の証明に任せる *)
+    auto
+}
+process
+    (* ランダムオラクルを選ぶ *)
+    OStart() :=
+        hkRK <-R hashkeyRK;
+        hkCK <-R hashkeyCK;
+        return();
+        (
+            (* セッション（AliceとBobの1本の会話）
+               初期状態として、両者はRK_0を共有し、BobはDH秘密鍵b0を持つ *)
+            (foreach iS <= NS do
+                OInit() :=
+                    rk0 <-R key;
+                    b0 <-R Z;
+                    pubB0: G <- exp(g, b0);
+                    return(pubB0);
+                    (
+                        (* Aliceのコラプトのオラクル
+                           攻撃者は任意のタイミングで任意の回数呼ぶことができる
+                           呼ばれた時点でAliceが保持している状態を返す
+                           返す値の順は(RK, DH秘密鍵, 受信チェーンのCK, 送信チェーンのCK)
+                           どの変数が定義済みかで時点を判定する
+                           新しい時点から順に調べ、その時点で保持している値だけを返す
+                           消去済みの値は返さない
+                           値を返すときは、漏れた値のフラグ（leakA_…、leakB_…）を立てる
+                           チャレンジの後は、条件を破るコラプトを禁止し、定数だけを返す *)
+                        (foreach iCA <= NC do
+                            OCorruptA() :=
+                                (* 会話の終了後は何も返さない *)
+                                if defined(closed[iS]) then
+                                    return(dummyKey, dummyZ, dummyKey, dummyKey)
+                                (* 時点A4（Aliceが受け取った公開鍵がBobの送ったものでない場合） *)
+                                else if defined(rk3A[iS], a2[iS], ck2_1A[iS], ck3_0A[iS], fakeB1A[iS]) then
+                                    (
+                                     if defined(rk1_fs[iS]) then return(dummyKey, dummyZ, dummyKey, dummyKey) else
+                                     (leakA_fake: bool <- true;
+                                      leakA_ck2_1: bool <- true;
+                                      return(rk3A[iS], a2[iS], ck2_1A[iS], ck3_0A[iS])))
+                                (* 時点A3（Aliceが受け取った公開鍵がBobの送ったものでない場合） *)
+                                else if defined(rk3A[iS], a2[iS], ck2_0A[iS], ck3_0A[iS], fakeB1A[iS]) then
+                                    (
+                                     if defined(rk1_fs[iS]) then return(dummyKey, dummyZ, dummyKey, dummyKey) else
+                                     (leakA_fake: bool <- true;
+                                      leakA_ck2_0: bool <- true;
+                                      return(rk3A[iS], a2[iS], ck2_0A[iS], ck3_0A[iS])))
+                                (* 時点A4 *)
+                                else if defined(rk3A[iS], a2[iS], ck2_1A[iS], ck3_0A[iS]) then
+                                    (
+                                     (leakA_ck2_1: bool <- true;
+                                      return(rk3A[iS], a2[iS], ck2_1A[iS], ck3_0A[iS])))
+                                (* 時点A3 *)
+                                else if defined(rk3A[iS], a2[iS], ck2_0A[iS], ck3_0A[iS]) then
+                                    (
+                                     (leakA_ck2_0: bool <- true;
+                                      return(rk3A[iS], a2[iS], ck2_0A[iS], ck3_0A[iS])))
+                                (* 時点A2 *)
+                                else if defined(rk1A[iS], a1[iS], ck1_0A[iS], ck1_1A[iS]) then
+                                    (
+                                     if defined(rk1_fs[iS]) then return(dummyKey, dummyZ, dummyKey, dummyKey) else
+                                     (leakA_a1: bool <- true;
+                                      return(rk1A[iS], a1[iS], dummyKey, ck1_1A[iS])))
+                                (* 時点A1 *)
+                                else if defined(rk1A[iS], a1[iS], ck1_0A[iS]) then
+                                    (
+                                     if defined(rk1_fs[iS]) then return(dummyKey, dummyZ, dummyKey, dummyKey) else
+                                     (leakA_a1: bool <- true;
+                                      leakA_ck1_0: bool <- true;
+                                      return(rk1A[iS], a1[iS], dummyKey, ck1_0A[iS])))
+                                (* 時点A0 *)
+                                else
+                                    (
+                                     (leakA_rk0: bool <- true;
+                                      return(rk0, dummyZ, dummyKey, dummyKey))))
+                      |
+                        (* Bobのコラプトのオラクル
+                           作りはAliceのものと同じである *)
+                        (foreach iCB <= NC do
+                            OCorruptB() :=
+                                (* 会話の終了後は何も返さない *)
+                                if defined(closed[iS]) then
+                                    return(dummyKey, dummyZ, dummyKey, dummyKey)
+                                (* 時点B3 *)
+                                else if defined(rk2B[iS], b1[iS], ck1_1B[iS], ck2_1B[iS]) then
+                                    (
+                                     if defined(rk1_fs[iS]) then return(dummyKey, dummyZ, dummyKey, dummyKey) else
+                                     (leakB_b1: bool <- true;
+                                      return(rk2B[iS], b1[iS], ck1_1B[iS], ck2_1B[iS])))
+                                (* 時点B2 *)
+                                else if defined(rk2B[iS], b1[iS], ck1_1B[iS], ck2_0B[iS]) then
+                                    (
+                                     if defined(rk1_fs[iS]) then return(dummyKey, dummyZ, dummyKey, dummyKey) else
+                                     (leakB_b1: bool <- true;
+                                      return(rk2B[iS], b1[iS], ck1_1B[iS], ck2_0B[iS])))
+                                (* 時点B1 *)
+                                else if defined(rk2B[iS], b1[iS], ck1_0B[iS], ck2_0B[iS]) then
+                                    (
+                                     if defined(rk1_fs[iS]) then return(dummyKey, dummyZ, dummyKey, dummyKey) else
+                                     (leakB_b1: bool <- true;
+                                      leakB_ck1_0: bool <- true;
+                                      return(rk2B[iS], b1[iS], ck1_0B[iS], ck2_0B[iS])))
+                                (* 時点B0 *)
+                                else
+                                    (
+                                     if defined(rk1_fs[iS]) then return(dummyKey, dummyZ, dummyKey, dummyKey) else
+                                     (leakB_b0: bool <- true;
+                                      return(rk0, b0, dummyKey, dummyKey))))
+                      |
+                        (* プロトコルのオラクル
+                           実行順序は固定である
+                           直前のオラクルの変数が定義済みであることを確かめて順序を保つ
+                           各オラクルを呼ぶ時点と、受け取るDH公開鍵の中身は攻撃者が選ぶ
+
+                           Alice：a1を生成し、RK_1とCK_{1,0}を導出する（ルート鍵の更新1回目） *)
+                        (OA1() :=
+                            a1 <-R Z;
+                            pubA1: G <- exp(g, a1);
+                            dh1A: G <- exp(pubB0, a1);
+                            out_rk1A: kdfOutRK <- KdfRK(hkRK, rk0, dh1A);
+                            rk1A: key <- 1-proj-pairRK(out_rk1A);
+                            ck1_0A: key <- 2-proj-pairRK(out_rk1A);
+                            return(pubA1))
+                      (* Alice：チェーン1の対称ラチェット
+                         CK_{1,1}とMK_{1,0}を導出する *)
+                      | (OA2() :=
+                            if defined(ck1_0A[iS]) then
+                            out_ck1_1A: kdfOutCK <- KdfCK(hkCK, ck1_0A[iS]);
+                            ck1_1A: key <- 1-proj-pairCK(out_ck1_1A);
+                            mk1_0A: key <- 2-proj-pairCK(out_ck1_1A);
+                            return())
+                      (* Bob：公開鍵pubA1Bを受け取り、RK_1とCK_{1,0}を導出する
+                         続けてb1を生成し、RK_2とCK_{2,0}を導出する（ルート鍵の更新2回目） *)
+                      | (OB1(pubA1B: G) :=
+                            if defined(mk1_0A[iS]) then
+                            dh1B: G <- exp(pubA1B, b0);
+                            out_rk1B: kdfOutRK <- KdfRK(hkRK, rk0, dh1B);
+                            rk1B: key <- 1-proj-pairRK(out_rk1B);
+                            ck1_0B: key <- 2-proj-pairRK(out_rk1B);
+                            b1 <-R Z;
+                            pubB1: G <- exp(g, b1);
+                            dh2B: G <- exp(pubA1B, b1);
+                            out_rk2B: kdfOutRK <- KdfRK(hkRK, rk1B, dh2B);
+                            rk2B: key <- 1-proj-pairRK(out_rk2B);
+                            ck2_0B: key <- 2-proj-pairRK(out_rk2B);
+                            return(pubB1))
+                      (* Bob：チェーン1の対称ラチェット
+                         CK_{1,1}とMK_{1,0}を導出する *)
+                      | (OB2() :=
+                            if defined(ck1_0B[iS], ck2_0B[iS]) then
+                            out_ck1_1B: kdfOutCK <- KdfCK(hkCK, ck1_0B[iS]);
+                            ck1_1B: key <- 1-proj-pairCK(out_ck1_1B);
+                            mk1_0B: key <- 2-proj-pairCK(out_ck1_1B);
+                            return())
+                      (* Bob：チェーン2の対称ラチェット
+                         CK_{2,1}とMK_{2,0}を導出する *)
+                      | (OB3() :=
+                            if defined(mk1_0B[iS], ck2_0B[iS]) then
+                            out_ck2_1B: kdfOutCK <- KdfCK(hkCK, ck2_0B[iS]);
+                            ck2_1B: key <- 1-proj-pairCK(out_ck2_1B);
+                            mk2_0B: key <- 2-proj-pairCK(out_ck2_1B);
+                            return())
+                      (* Alice：公開鍵pubB1Aを受け取り、RK_2とCK_{2,0}を導出する
+                         続けてa2を生成し、RK_3とCK_{3,0}を導出する（ルート鍵の更新3回目） *)
+                      | (OA3(pubB1A: G) :=
+                            if defined(mk2_0B[iS], a1[iS], rk1A[iS]) then
+                            dh2A: G <- exp(pubB1A, a1[iS]);
+                            out_rk2A: kdfOutRK <- KdfRK(hkRK, rk1A[iS], dh2A);
+                            rk2A: key <- 1-proj-pairRK(out_rk2A);
+                            ck2_0A: key <- 2-proj-pairRK(out_rk2A);
+                            a2 <-R Z;
+                            pubA2: G <- exp(g, a2);
+                            dh3A: G <- exp(pubB1A, a2);
+                            out_rk3A: kdfOutRK <- KdfRK(hkRK, rk2A, dh3A);
+                            rk3A: key <- 1-proj-pairRK(out_rk3A);
+                            ck3_0A: key <- 2-proj-pairRK(out_rk3A);
+                            (* 受け取った公開鍵がBobの送ったものでない場合に、印（fakeB1A）を付ける *)
+                            find suchthat defined(pubB1[iS]) && pubB1A = pubB1[iS] then return(pubA2) else
+                            fakeB1A: bool <- true;
+                            return(pubA2))
+                      (* Alice：チェーン2の対称ラチェット
+                         CK_{2,1}とMK_{2,0}を導出する *)
+                      | (OA4() :=
+                            if defined(ck3_0A[iS], ck2_0A[iS]) then
+                            out_ck2_1A: kdfOutCK <- KdfCK(hkCK, ck2_0A[iS]);
+                            ck2_1A: key <- 1-proj-pairCK(out_ck2_1A);
+                            mk2_0A: key <- 2-proj-pairCK(out_ck2_1A);
+                            return())
+                      (* 会話の終了
+                         以後、コラプトのオラクルは何も返さない *)
+                      | (OClose() :=
+                            if defined(mk2_0A[iS], mk1_0A[iS], mk2_0B[iS],
+                                       ck2_0B[iS], pubA1B[iS], pubA1[iS],
+                                       rk1A[iS], rk2B[iS], ck1_0A[iS]) then
+                            closed: bool <- true;
+                            return())
+                      |
+                        (* チャレンジオラクル
+                           攻撃対象の鍵が導出された後なら任意の時点で呼ぶことができる
+                           漏れると自明に破れる値のフラグが1つも立っていないことを確かめる
+                           成り立つときだけ、秘匿性を問う変数に攻撃対象の鍵を代入する *)
+                        (OChallRk1Fs() :=
+                            if defined(rk1A[iS]) then
+                            find u2 <= NC
+                                suchthat defined(leakB_b0[u2, iS])
+                            then return()
+                            orfind u3 <= NC
+                                suchthat defined(leakA_a1[u3, iS])
+                            then return()
+                            orfind u4 <= NC
+                                suchthat defined(leakB_b1[u4, iS])
+                            then return()
+                            orfind u5 <= NC
+                                suchthat defined(leakA_fake[u5, iS])
+                            then return()
+                            else
+                                rk1_fs: key <- rk1A[iS];
+                                return())
+                    )
+            )
+          (* 攻撃者がランダムオラクルに問い合わせるオラクル *)
+          | run hashoracleRK(hkRK)
+          | run hashoracleCK(hkCK)
+        )
