@@ -60,9 +60,8 @@ $`t^{\prime}`$の式に現れる記号は次のとおりである。
 
 ```math
 \begin{aligned}
-&\frac{\begin{aligned}&20N_S q_{\mathrm{RK}}^{2} + 44N_S q_{\mathrm{RK}} + 2N_S \\
-&+ 122N_S^{2} q_{\mathrm{RK}} + 6N_S^{2} q_{\mathrm{CK}} + 188N_S^{2} + 237N_S^{3}\end{aligned}}{\lvert\mathit{key}\rvert} \\
-&+ \frac{16N_S + 46N_S^{2} q_{\mathrm{RK}} + 4N_S^{2} + 56N_S^{3}}{\lvert Z\rvert}
+&\frac{20N_S q_{\mathrm{RK}}^{2} + 44N_S q_{\mathrm{RK}} + 2N_S + 122N_S^{2} q_{\mathrm{RK}} + 6N_S^{2} q_{\mathrm{CK}} + 188N_S^{2} + 237N_S^{3}}{\lvert\mathit{key}\rvert} \\[1ex]
+&\quad+ \frac{16N_S + 46N_S^{2} q_{\mathrm{RK}} + 4N_S^{2} + 56N_S^{3}}{\lvert Z\rvert}
 \end{aligned}
 ```
 
@@ -73,9 +72,8 @@ $`t^{\prime}`$の式に現れる記号は次のとおりである。
 ```math
 \begin{aligned}
 &8N_S\,P_{\mathrm{GDH}}(t^{\prime}, 7q_{\mathrm{RK}}) + 8N_S\,P_{\mathrm{rerand}} \\
-&+ \frac{\begin{aligned}&20N_S q_{\mathrm{RK}}^{2} + 68N_S q_{\mathrm{RK}} + 34N_S \\
-&+ 150N_S^{2} q_{\mathrm{RK}} + 6N_S^{2} q_{\mathrm{CK}} + 224N_S^{2} + 238N_S^{3}\end{aligned}}{\lvert\mathit{key}\rvert} \\
-&+ \frac{10N_S q_{\mathrm{RK}} + 18N_S + 64N_S^{2} q_{\mathrm{RK}} + 4N_S^{2} + 72N_S^{3}}{\lvert Z\rvert}
+&\quad+ \frac{20N_S q_{\mathrm{RK}}^{2} + 68N_S q_{\mathrm{RK}} + 34N_S + 150N_S^{2} q_{\mathrm{RK}} + 6N_S^{2} q_{\mathrm{CK}} + 224N_S^{2} + 238N_S^{3}}{\lvert\mathit{key}\rvert} \\[1ex]
+&\quad+ \frac{10N_S q_{\mathrm{RK}} + 18N_S + 64N_S^{2} q_{\mathrm{RK}} + 4N_S^{2} + 72N_S^{3}}{\lvert Z\rvert}
 \end{aligned}
 ```
 
@@ -95,8 +93,8 @@ t^{\prime} &= t + (11N_S + 3) t_{\exp} + 3N_S t_{\mathrm{mult}} \\
 ```math
 \begin{aligned}
 &2N_S\,P_{\mathrm{GDH}}(t^{\prime}, 2q_{\mathrm{RK}}) + 4N_S\,P_{\mathrm{rerand}} \\
-&+ \frac{8N_S q_{\mathrm{RK}}^{2} + 6N_S q_{\mathrm{RK}} + 2N_S + 90N_S^{2} q_{\mathrm{RK}} + 122N_S^{2} + 177N_S^{3}}{\lvert\mathit{key}\rvert} \\
-&+ \frac{2N_S q_{\mathrm{RK}} + 44N_S^{2} q_{\mathrm{RK}} + 6N_S^{2} + 58N_S^{3}}{\lvert Z\rvert}
+&\quad+ \frac{8N_S q_{\mathrm{RK}}^{2} + 6N_S q_{\mathrm{RK}} + 2N_S + 90N_S^{2} q_{\mathrm{RK}} + 122N_S^{2} + 177N_S^{3}}{\lvert\mathit{key}\rvert} \\[1ex]
+&\quad+ \frac{2N_S q_{\mathrm{RK}} + 44N_S^{2} q_{\mathrm{RK}} + 6N_S^{2} + 58N_S^{3}}{\lvert Z\rvert}
 \end{aligned}
 ```
 
@@ -115,9 +113,8 @@ t^{\prime} &= t + (11N_S + 1) t_{\exp} + 3N_S t_{\mathrm{mult}} \\
 
 ```math
 \begin{aligned}
-&\frac{\begin{aligned}&7N_S q_{\mathrm{RK}}^{2} + 11N_S q_{\mathrm{RK}} + N_S q_{\mathrm{G}} + N_S \\
-&+ 48N_S^{2} q_{\mathrm{RK}} + 2N_S^{2} q_{\mathrm{CK}} + 63N_S^{2} + 106N_S^{3}\end{aligned}}{\lvert\mathit{key}\rvert} \\
-&+ \frac{18N_S^{2} q_{\mathrm{RK}} + N_S^{2} + 24N_S^{3}}{\lvert Z\rvert}
+&\frac{7N_S q_{\mathrm{RK}}^{2} + 11N_S q_{\mathrm{RK}} + N_S q_{\mathrm{G}} + N_S + 48N_S^{2} q_{\mathrm{RK}} + 2N_S^{2} q_{\mathrm{CK}} + 63N_S^{2} + 106N_S^{3}}{\lvert\mathit{key}\rvert} \\[1ex]
+&\quad+ \frac{18N_S^{2} q_{\mathrm{RK}} + N_S^{2} + 24N_S^{3}}{\lvert Z\rvert}
 \end{aligned}
 ```
 
@@ -128,9 +125,8 @@ t^{\prime} &= t + (11N_S + 1) t_{\exp} + 3N_S t_{\mathrm{mult}} \\
 ```math
 \begin{aligned}
 &4N_S\,P_{\mathrm{GDH}}(t^{\prime}, 7q_{\mathrm{RK}}) + 4N_S\,P_{\mathrm{rerand}} \\
-&+ \frac{\begin{aligned}&10N_S q_{\mathrm{RK}}^{2} + 27N_S q_{\mathrm{RK}} + N_S q_{\mathrm{G}} + 13N_S \\
-&+ 64N_S^{2} q_{\mathrm{RK}} + N_S^{2} q_{\mathrm{CK}} + 95N_S^{2} + 118N_S^{3}\end{aligned}}{\lvert\mathit{key}\rvert} \\
-&+ \frac{5N_S q_{\mathrm{RK}} + 8N_S + 27N_S^{2} q_{\mathrm{RK}} + N_S^{2} + 35N_S^{3}}{\lvert Z\rvert}
+&\quad+ \frac{10N_S q_{\mathrm{RK}}^{2} + 27N_S q_{\mathrm{RK}} + N_S q_{\mathrm{G}} + 13N_S + 64N_S^{2} q_{\mathrm{RK}} + N_S^{2} q_{\mathrm{CK}} + 95N_S^{2} + 118N_S^{3}}{\lvert\mathit{key}\rvert} \\[1ex]
+&\quad+ \frac{5N_S q_{\mathrm{RK}} + 8N_S + 27N_S^{2} q_{\mathrm{RK}} + N_S^{2} + 35N_S^{3}}{\lvert Z\rvert}
 \end{aligned}
 ```
 
@@ -150,8 +146,8 @@ t^{\prime} &= t + (11N_S + 3) t_{\exp} + 3N_S t_{\mathrm{mult}} \\
 ```math
 \begin{aligned}
 &8N_S\,P_{\mathrm{GDH}}(t^{\prime}, 3q_{\mathrm{RK}}) + 8N_S\,P_{\mathrm{rerand}} \\
-&+ \frac{24N_S q_{\mathrm{RK}} + 32N_S + 96N_S^{2} q_{\mathrm{RK}} + 228N_S^{2} + 153N_S^{3}}{\lvert\mathit{key}\rvert} \\
-&+ \frac{22N_S q_{\mathrm{RK}} + 4N_S + 122N_S^{2} q_{\mathrm{RK}} + 74N_S^{2} + 378N_S^{3}}{\lvert Z\rvert}
+&\quad+ \frac{24N_S q_{\mathrm{RK}} + 32N_S + 96N_S^{2} q_{\mathrm{RK}} + 228N_S^{2} + 153N_S^{3}}{\lvert\mathit{key}\rvert} \\[1ex]
+&\quad+ \frac{22N_S q_{\mathrm{RK}} + 4N_S + 122N_S^{2} q_{\mathrm{RK}} + 74N_S^{2} + 378N_S^{3}}{\lvert Z\rvert}
 \end{aligned}
 ```
 
@@ -171,9 +167,8 @@ t^{\prime} &= t + (2N_S q_{\mathrm{RK}} + 9N_S + 3) t_{\exp} + (2N_S q_{\mathrm{
 ```math
 \begin{aligned}
 &4N_S\,P_{\mathrm{GDH}}(t^{\prime}, 7q_{\mathrm{RK}}) + 4N_S\,P_{\mathrm{rerand}} \\
-&+ \frac{\begin{aligned}&10N_S q_{\mathrm{RK}}^{2} + 32N_S q_{\mathrm{RK}} + N_S q_{\mathrm{G}} + 23N_S \\
-&+ 70N_S^{2} q_{\mathrm{RK}} + 98N_S^{2} + 119N_S^{3}\end{aligned}}{\lvert\mathit{key}\rvert} \\
-&+ \frac{5N_S q_{\mathrm{RK}} + 8N_S + 30N_S^{2} q_{\mathrm{RK}} + N_S^{2} + 35N_S^{3}}{\lvert Z\rvert}
+&\quad+ \frac{10N_S q_{\mathrm{RK}}^{2} + 32N_S q_{\mathrm{RK}} + N_S q_{\mathrm{G}} + 23N_S + 70N_S^{2} q_{\mathrm{RK}} + 98N_S^{2} + 119N_S^{3}}{\lvert\mathit{key}\rvert} \\[1ex]
+&\quad+ \frac{5N_S q_{\mathrm{RK}} + 8N_S + 30N_S^{2} q_{\mathrm{RK}} + N_S^{2} + 35N_S^{3}}{\lvert Z\rvert}
 \end{aligned}
 ```
 
@@ -192,9 +187,8 @@ t^{\prime} &= t + (11N_S + 3) t_{\exp} + 3N_S t_{\mathrm{mult}} \\
 
 ```math
 \begin{aligned}
-&\frac{\begin{aligned}&14N_S q_{\mathrm{RK}}^{2} + 16N_S q_{\mathrm{RK}} + 2N_S \\
-&+ 124N_S^{2} q_{\mathrm{RK}} + 12N_S^{2} q_{\mathrm{CK}} + 136N_S^{2} + 212N_S^{3}\end{aligned}}{\lvert\mathit{key}\rvert} \\
-&+ \frac{48N_S^{2} q_{\mathrm{RK}} + 2N_S^{2} + 48N_S^{3}}{\lvert Z\rvert}
+&\frac{14N_S q_{\mathrm{RK}}^{2} + 16N_S q_{\mathrm{RK}} + 2N_S + 124N_S^{2} q_{\mathrm{RK}} + 12N_S^{2} q_{\mathrm{CK}} + 136N_S^{2} + 212N_S^{3}}{\lvert\mathit{key}\rvert} \\[1ex]
+&\quad+ \frac{48N_S^{2} q_{\mathrm{RK}} + 2N_S^{2} + 48N_S^{3}}{\lvert Z\rvert}
 \end{aligned}
 ```
 
@@ -205,9 +199,8 @@ t^{\prime} &= t + (11N_S + 3) t_{\exp} + 3N_S t_{\mathrm{mult}} \\
 ```math
 \begin{aligned}
 &8N_S\,P_{\mathrm{GDH}}(t^{\prime}, 5q_{\mathrm{RK}}) + 8N_S\,P_{\mathrm{rerand}} \\
-&+ \frac{\begin{aligned}&10N_S q_{\mathrm{RK}}^{2} + 30N_S q_{\mathrm{RK}} + 4N_S \\
-&+ 144N_S^{2} q_{\mathrm{RK}} + 4N_S^{2} q_{\mathrm{CK}} + 224N_S^{2} + 299N_S^{3}\end{aligned}}{\lvert\mathit{key}\rvert} \\
-&+ \frac{2N_S q_{\mathrm{RK}} + 6N_S + 68N_S^{2} q_{\mathrm{RK}} + 24N_S^{2} + 139N_S^{3}}{\lvert Z\rvert}
+&\quad+ \frac{10N_S q_{\mathrm{RK}}^{2} + 30N_S q_{\mathrm{RK}} + 4N_S + 144N_S^{2} q_{\mathrm{RK}} + 4N_S^{2} q_{\mathrm{CK}} + 224N_S^{2} + 299N_S^{3}}{\lvert\mathit{key}\rvert} \\[1ex]
+&\quad+ \frac{2N_S q_{\mathrm{RK}} + 6N_S + 68N_S^{2} q_{\mathrm{RK}} + 24N_S^{2} + 139N_S^{3}}{\lvert Z\rvert}
 \end{aligned}
 ```
 
@@ -227,8 +220,8 @@ t^{\prime} &= t + (10N_S + 3) t_{\exp} + 3N_S t_{\mathrm{mult}} \\
 ```math
 \begin{aligned}
 &4N_S\,P_{\mathrm{GDH}}(t^{\prime}, 2q_{\mathrm{RK}}) + 6N_S\,P_{\mathrm{rerand}} \\
-&+ \frac{8N_S q_{\mathrm{RK}}^{2} + 22N_S q_{\mathrm{RK}} + 4N_S + 174N_S^{2} q_{\mathrm{RK}} + 194N_S^{2} + 384N_S^{3}}{\lvert\mathit{key}\rvert} \\
-&+ \frac{116N_S^{2} q_{\mathrm{RK}} + 8N_S^{2} + 134N_S^{3}}{\lvert Z\rvert}
+&\quad+ \frac{8N_S q_{\mathrm{RK}}^{2} + 22N_S q_{\mathrm{RK}} + 4N_S + 174N_S^{2} q_{\mathrm{RK}} + 194N_S^{2} + 384N_S^{3}}{\lvert\mathit{key}\rvert} \\[1ex]
+&\quad+ \frac{116N_S^{2} q_{\mathrm{RK}} + 8N_S^{2} + 134N_S^{3}}{\lvert Z\rvert}
 \end{aligned}
 ```
 
@@ -248,9 +241,8 @@ t^{\prime} &= t + (10N_S + 2) t_{\exp} + 3N_S t_{\mathrm{mult}} \\
 ```math
 \begin{aligned}
 &4N_S\,P_{\mathrm{GDH}}(t^{\prime}, 6q_{\mathrm{RK}}) + 4N_S\,P_{\mathrm{rerand}} \\
-&+ \frac{\begin{aligned}&7N_S q_{\mathrm{RK}}^{2} + 39N_S q_{\mathrm{RK}} + N_S q_{\mathrm{G}} + 41N_S \\
-&+ 65N_S^{2} q_{\mathrm{RK}} + N_S^{2} q_{\mathrm{CK}} + 80N_S^{2} + 106N_S^{3}\end{aligned}}{\lvert\mathit{key}\rvert} \\
-&+ \frac{2N_S q_{\mathrm{RK}} + 8N_S + 31N_S^{2} q_{\mathrm{RK}} + N_S^{2} + 34N_S^{3}}{\lvert Z\rvert}
+&\quad+ \frac{7N_S q_{\mathrm{RK}}^{2} + 39N_S q_{\mathrm{RK}} + N_S q_{\mathrm{G}} + 41N_S + 65N_S^{2} q_{\mathrm{RK}} + N_S^{2} q_{\mathrm{CK}} + 80N_S^{2} + 106N_S^{3}}{\lvert\mathit{key}\rvert} \\[1ex]
+&\quad+ \frac{2N_S q_{\mathrm{RK}} + 8N_S + 31N_S^{2} q_{\mathrm{RK}} + N_S^{2} + 34N_S^{3}}{\lvert Z\rvert}
 \end{aligned}
 ```
 
@@ -270,8 +262,8 @@ t^{\prime} &= t + (11N_S + 3) t_{\exp} + 3N_S t_{\mathrm{mult}} \\
 ```math
 \begin{aligned}
 &4N_S\,P_{\mathrm{GDH}}(t^{\prime}, 2q_{\mathrm{RK}}) + 6N_S\,P_{\mathrm{rerand}} \\
-&+ \frac{8N_S q_{\mathrm{RK}}^{2} + 22N_S q_{\mathrm{RK}} + 4N_S + 174N_S^{2} q_{\mathrm{RK}} + 194N_S^{2} + 384N_S^{3}}{\lvert\mathit{key}\rvert} \\
-&+ \frac{116N_S^{2} q_{\mathrm{RK}} + 8N_S^{2} + 134N_S^{3}}{\lvert Z\rvert}
+&\quad+ \frac{8N_S q_{\mathrm{RK}}^{2} + 22N_S q_{\mathrm{RK}} + 4N_S + 174N_S^{2} q_{\mathrm{RK}} + 194N_S^{2} + 384N_S^{3}}{\lvert\mathit{key}\rvert} \\[1ex]
+&\quad+ \frac{116N_S^{2} q_{\mathrm{RK}} + 8N_S^{2} + 134N_S^{3}}{\lvert Z\rvert}
 \end{aligned}
 ```
 
@@ -291,9 +283,8 @@ t^{\prime} &= t + (10N_S + 2) t_{\exp} + 3N_S t_{\mathrm{mult}} \\
 ```math
 \begin{aligned}
 &4N_S\,P_{\mathrm{GDH}}(t^{\prime}, 6q_{\mathrm{RK}}) + 4N_S\,P_{\mathrm{rerand}} \\
-&+ \frac{\begin{aligned}&7N_S q_{\mathrm{RK}}^{2} + 39N_S q_{\mathrm{RK}} + N_S q_{\mathrm{G}} + 38N_S \\
-&+ 65N_S^{2} q_{\mathrm{RK}} + 84N_S^{2} + 106N_S^{3}\end{aligned}}{\lvert\mathit{key}\rvert} \\
-&+ \frac{2N_S q_{\mathrm{RK}} + 8N_S + 31N_S^{2} q_{\mathrm{RK}} + N_S^{2} + 35N_S^{3}}{\lvert Z\rvert}
+&\quad+ \frac{7N_S q_{\mathrm{RK}}^{2} + 39N_S q_{\mathrm{RK}} + N_S q_{\mathrm{G}} + 38N_S + 65N_S^{2} q_{\mathrm{RK}} + 84N_S^{2} + 106N_S^{3}}{\lvert\mathit{key}\rvert} \\[1ex]
+&\quad+ \frac{2N_S q_{\mathrm{RK}} + 8N_S + 31N_S^{2} q_{\mathrm{RK}} + N_S^{2} + 35N_S^{3}}{\lvert Z\rvert}
 \end{aligned}
 ```
 
@@ -313,8 +304,8 @@ t^{\prime} &= t + (11N_S + 3) t_{\exp} + 3N_S t_{\mathrm{mult}} \\
 ```math
 \begin{aligned}
 &8N_S\,P_{\mathrm{GDH}}(t^{\prime}, 3q_{\mathrm{RK}}) + 8N_S\,P_{\mathrm{rerand}} \\
-&+ \frac{18N_S q_{\mathrm{RK}}^{2} + 24N_S q_{\mathrm{RK}} + 12N_S + 168N_S^{2} q_{\mathrm{RK}} + 202N_S^{2} + 271N_S^{3}}{\lvert\mathit{key}\rvert} \\
-&+ \frac{4N_S + 70N_S^{2} q_{\mathrm{RK}} + 58N_S^{2} + 168N_S^{3}}{\lvert Z\rvert}
+&\quad+ \frac{18N_S q_{\mathrm{RK}}^{2} + 24N_S q_{\mathrm{RK}} + 12N_S + 168N_S^{2} q_{\mathrm{RK}} + 202N_S^{2} + 271N_S^{3}}{\lvert\mathit{key}\rvert} \\[1ex]
+&\quad+ \frac{4N_S + 70N_S^{2} q_{\mathrm{RK}} + 58N_S^{2} + 168N_S^{3}}{\lvert Z\rvert}
 \end{aligned}
 ```
 
@@ -334,8 +325,8 @@ t^{\prime} &= t + (10N_S + 3) t_{\exp} + 4N_S t_{\mathrm{mult}} \\
 ```math
 \begin{aligned}
 &8N_S\,P_{\mathrm{GDH}}(t^{\prime}, 3q_{\mathrm{RK}}) + 8N_S\,P_{\mathrm{rerand}} \\
-&+ \frac{18N_S q_{\mathrm{RK}}^{2} + 24N_S q_{\mathrm{RK}} + 12N_S + 168N_S^{2} q_{\mathrm{RK}} + 202N_S^{2} + 271N_S^{3}}{\lvert\mathit{key}\rvert} \\
-&+ \frac{4N_S + 70N_S^{2} q_{\mathrm{RK}} + 58N_S^{2} + 168N_S^{3}}{\lvert Z\rvert}
+&\quad+ \frac{18N_S q_{\mathrm{RK}}^{2} + 24N_S q_{\mathrm{RK}} + 12N_S + 168N_S^{2} q_{\mathrm{RK}} + 202N_S^{2} + 271N_S^{3}}{\lvert\mathit{key}\rvert} \\[1ex]
+&\quad+ \frac{4N_S + 70N_S^{2} q_{\mathrm{RK}} + 58N_S^{2} + 168N_S^{3}}{\lvert Z\rvert}
 \end{aligned}
 ```
 
