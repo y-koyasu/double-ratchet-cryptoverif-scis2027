@@ -1,4 +1,4 @@
-# CryptoVerifを用いたDouble Ratchetの適応的コラプト下での計算論的なPost-Compromise Securityの検証：CryptoVerifのモデルと結果
+# Double Ratchetの適応的コラプト下での計算論的なPost-Compromise Securityの検証に用いたCryptoVerifのモデルと結果
 
 SCIS 2027の論文で用いたCryptoVerifのモデルと、すべての安全性要件の検証結果である。コラプトの時点（A0〜A4、B0〜B3）、安全性の定義、形式化の詳細は論文を参照。
 
@@ -59,10 +59,7 @@ $`t^{\prime}`$の式に現れる記号は次のとおりである。
 `mk1_fs_ror.ocv`
 
 ```math
-\begin{aligned}
-&\frac{20N_S q_{\mathrm{RK}}^{2} + 44N_S q_{\mathrm{RK}} + 2N_S + 122N_S^{2} q_{\mathrm{RK}} + 6N_S^{2} q_{\mathrm{CK}} + 188N_S^{2} + 237N_S^{3}}{\lvert\mathit{key}\rvert} \\[1ex]
-&\quad+ \frac{16N_S + 46N_S^{2} q_{\mathrm{RK}} + 4N_S^{2} + 56N_S^{3}}{\lvert Z\rvert}
-\end{aligned}
+\frac{20N_S q_{\mathrm{RK}}^{2} + 44N_S q_{\mathrm{RK}} + 2N_S + 122N_S^{2} q_{\mathrm{RK}} + 6N_S^{2} q_{\mathrm{CK}} + 188N_S^{2} + 237N_S^{3}}{\lvert\mathit{key}\rvert} + \frac{16N_S + 46N_S^{2} q_{\mathrm{RK}} + 4N_S^{2} + 56N_S^{3}}{\lvert Z\rvert}
 ```
 
 ### $`\mathrm{MK}_{1,0}`$のFS（RoR、A0を許す条件）
@@ -70,20 +67,13 @@ $`t^{\prime}`$の式に現れる記号は次のとおりである。
 `mk1_fs_ror_a0.ocv`
 
 ```math
-\begin{aligned}
-&8N_S\,P_{\mathrm{GDH}}(t^{\prime}, 7q_{\mathrm{RK}}) + 8N_S\,P_{\mathrm{rerand}} \\
-&\quad+ \frac{20N_S q_{\mathrm{RK}}^{2} + 68N_S q_{\mathrm{RK}} + 34N_S + 150N_S^{2} q_{\mathrm{RK}} + 6N_S^{2} q_{\mathrm{CK}} + 224N_S^{2} + 238N_S^{3}}{\lvert\mathit{key}\rvert} \\[1ex]
-&\quad+ \frac{10N_S q_{\mathrm{RK}} + 18N_S + 64N_S^{2} q_{\mathrm{RK}} + 4N_S^{2} + 72N_S^{3}}{\lvert Z\rvert}
-\end{aligned}
+8N_S\,P_{\mathrm{GDH}}(t^{\prime}, 7q_{\mathrm{RK}}) + 8N_S\,P_{\mathrm{rerand}} + \frac{20N_S q_{\mathrm{RK}}^{2} + 68N_S q_{\mathrm{RK}} + 34N_S + 150N_S^{2} q_{\mathrm{RK}} + 6N_S^{2} q_{\mathrm{CK}} + 224N_S^{2} + 238N_S^{3}}{\lvert\mathit{key}\rvert} + \frac{10N_S q_{\mathrm{RK}} + 18N_S + 64N_S^{2} q_{\mathrm{RK}} + 4N_S^{2} + 72N_S^{3}}{\lvert Z\rvert}
 ```
 
 GDH問題への帰着の実行時間$`t^{\prime}`$は次のとおりである。
 
 ```math
-\begin{aligned}
-t^{\prime} &= t + (11N_S + 3) t_{\exp} + 3N_S t_{\mathrm{mult}} \\
-&\quad + 5N_S t_{\pi_1}^{\mathrm{RK}} + 5N_S t_{\pi_2}^{\mathrm{RK}} + 4N_S t_{\pi_1}^{\mathrm{CK}} + N_S t_{\pi_2}^{\mathrm{CK}}
-\end{aligned}
+t^{\prime} = t + (11N_S + 3) t_{\exp} + 3N_S t_{\mathrm{mult}} + 5N_S t_{\pi_1}^{\mathrm{RK}} + 5N_S t_{\pi_2}^{\mathrm{RK}} + 4N_S t_{\pi_1}^{\mathrm{CK}} + N_S t_{\pi_2}^{\mathrm{CK}}
 ```
 
 ### $`\mathrm{CK}_{1,0}`$のFS（後の鍵の漏洩を禁止したRoR）
@@ -91,20 +81,13 @@ t^{\prime} &= t + (11N_S + 3) t_{\exp} + 3N_S t_{\mathrm{mult}} \\
 `ck1_fs_ror.ocv`
 
 ```math
-\begin{aligned}
-&2N_S\,P_{\mathrm{GDH}}(t^{\prime}, 2q_{\mathrm{RK}}) + 4N_S\,P_{\mathrm{rerand}} \\
-&\quad+ \frac{8N_S q_{\mathrm{RK}}^{2} + 6N_S q_{\mathrm{RK}} + 2N_S + 90N_S^{2} q_{\mathrm{RK}} + 122N_S^{2} + 177N_S^{3}}{\lvert\mathit{key}\rvert} \\[1ex]
-&\quad+ \frac{2N_S q_{\mathrm{RK}} + 44N_S^{2} q_{\mathrm{RK}} + 6N_S^{2} + 58N_S^{3}}{\lvert Z\rvert}
-\end{aligned}
+2N_S\,P_{\mathrm{GDH}}(t^{\prime}, 2q_{\mathrm{RK}}) + 4N_S\,P_{\mathrm{rerand}} + \frac{8N_S q_{\mathrm{RK}}^{2} + 6N_S q_{\mathrm{RK}} + 2N_S + 90N_S^{2} q_{\mathrm{RK}} + 122N_S^{2} + 177N_S^{3}}{\lvert\mathit{key}\rvert} + \frac{2N_S q_{\mathrm{RK}} + 44N_S^{2} q_{\mathrm{RK}} + 6N_S^{2} + 58N_S^{3}}{\lvert Z\rvert}
 ```
 
 GDH問題への帰着の実行時間$`t^{\prime}`$は次のとおりである。
 
 ```math
-\begin{aligned}
-t^{\prime} &= t + (11N_S + 1) t_{\exp} + 3N_S t_{\mathrm{mult}} \\
-&\quad + 5N_S t_{\pi_1}^{\mathrm{RK}} + 5N_S t_{\pi_2}^{\mathrm{RK}} + 4N_S t_{\pi_1}^{\mathrm{CK}}
-\end{aligned}
+t^{\prime} = t + (11N_S + 1) t_{\exp} + 3N_S t_{\mathrm{mult}} + 5N_S t_{\pi_1}^{\mathrm{RK}} + 5N_S t_{\pi_2}^{\mathrm{RK}} + 4N_S t_{\pi_1}^{\mathrm{CK}}
 ```
 
 ### $`\mathrm{CK}_{1,0}`$のFS（non-deduction）
@@ -112,10 +95,7 @@ t^{\prime} &= t + (11N_S + 1) t_{\exp} + 3N_S t_{\mathrm{mult}} \\
 `ck1_fs_nondeduction.ocv`
 
 ```math
-\begin{aligned}
-&\frac{7N_S q_{\mathrm{RK}}^{2} + 11N_S q_{\mathrm{RK}} + N_S q_{\mathrm{G}} + N_S + 48N_S^{2} q_{\mathrm{RK}} + 2N_S^{2} q_{\mathrm{CK}} + 63N_S^{2} + 106N_S^{3}}{\lvert\mathit{key}\rvert} \\[1ex]
-&\quad+ \frac{18N_S^{2} q_{\mathrm{RK}} + N_S^{2} + 24N_S^{3}}{\lvert Z\rvert}
-\end{aligned}
+\frac{7N_S q_{\mathrm{RK}}^{2} + 11N_S q_{\mathrm{RK}} + N_S q_{\mathrm{G}} + N_S + 48N_S^{2} q_{\mathrm{RK}} + 2N_S^{2} q_{\mathrm{CK}} + 63N_S^{2} + 106N_S^{3}}{\lvert\mathit{key}\rvert} + \frac{18N_S^{2} q_{\mathrm{RK}} + N_S^{2} + 24N_S^{3}}{\lvert Z\rvert}
 ```
 
 ### $`\mathrm{CK}_{1,0}`$のFS（non-deduction、A0を許す条件）
@@ -123,20 +103,13 @@ t^{\prime} &= t + (11N_S + 1) t_{\exp} + 3N_S t_{\mathrm{mult}} \\
 `ck1_fs_nondeduction_a0.ocv`
 
 ```math
-\begin{aligned}
-&4N_S\,P_{\mathrm{GDH}}(t^{\prime}, 7q_{\mathrm{RK}}) + 4N_S\,P_{\mathrm{rerand}} \\
-&\quad+ \frac{10N_S q_{\mathrm{RK}}^{2} + 27N_S q_{\mathrm{RK}} + N_S q_{\mathrm{G}} + 13N_S + 64N_S^{2} q_{\mathrm{RK}} + N_S^{2} q_{\mathrm{CK}} + 95N_S^{2} + 118N_S^{3}}{\lvert\mathit{key}\rvert} \\[1ex]
-&\quad+ \frac{5N_S q_{\mathrm{RK}} + 8N_S + 27N_S^{2} q_{\mathrm{RK}} + N_S^{2} + 35N_S^{3}}{\lvert Z\rvert}
-\end{aligned}
+4N_S\,P_{\mathrm{GDH}}(t^{\prime}, 7q_{\mathrm{RK}}) + 4N_S\,P_{\mathrm{rerand}} + \frac{10N_S q_{\mathrm{RK}}^{2} + 27N_S q_{\mathrm{RK}} + N_S q_{\mathrm{G}} + 13N_S + 64N_S^{2} q_{\mathrm{RK}} + N_S^{2} q_{\mathrm{CK}} + 95N_S^{2} + 118N_S^{3}}{\lvert\mathit{key}\rvert} + \frac{5N_S q_{\mathrm{RK}} + 8N_S + 27N_S^{2} q_{\mathrm{RK}} + N_S^{2} + 35N_S^{3}}{\lvert Z\rvert}
 ```
 
 GDH問題への帰着の実行時間$`t^{\prime}`$は次のとおりである。
 
 ```math
-\begin{aligned}
-t^{\prime} &= t + (11N_S + 3) t_{\exp} + 3N_S t_{\mathrm{mult}} \\
-&\quad + 5N_S t_{\pi_1}^{\mathrm{RK}} + 5N_S t_{\pi_2}^{\mathrm{RK}} + 4N_S t_{\pi_1}^{\mathrm{CK}}
-\end{aligned}
+t^{\prime} = t + (11N_S + 3) t_{\exp} + 3N_S t_{\mathrm{mult}} + 5N_S t_{\pi_1}^{\mathrm{RK}} + 5N_S t_{\pi_2}^{\mathrm{RK}} + 4N_S t_{\pi_1}^{\mathrm{CK}}
 ```
 
 ### $`\mathrm{RK}_{1}`$のFS（後の鍵の漏洩を禁止したRoR）
@@ -144,20 +117,13 @@ t^{\prime} &= t + (11N_S + 3) t_{\exp} + 3N_S t_{\mathrm{mult}} \\
 `rk1_fs_ror.ocv`
 
 ```math
-\begin{aligned}
-&8N_S\,P_{\mathrm{GDH}}(t^{\prime}, 3q_{\mathrm{RK}}) + 8N_S\,P_{\mathrm{rerand}} \\
-&\quad+ \frac{24N_S q_{\mathrm{RK}} + 32N_S + 96N_S^{2} q_{\mathrm{RK}} + 228N_S^{2} + 153N_S^{3}}{\lvert\mathit{key}\rvert} \\[1ex]
-&\quad+ \frac{22N_S q_{\mathrm{RK}} + 4N_S + 122N_S^{2} q_{\mathrm{RK}} + 74N_S^{2} + 378N_S^{3}}{\lvert Z\rvert}
-\end{aligned}
+8N_S\,P_{\mathrm{GDH}}(t^{\prime}, 3q_{\mathrm{RK}}) + 8N_S\,P_{\mathrm{rerand}} + \frac{24N_S q_{\mathrm{RK}} + 32N_S + 96N_S^{2} q_{\mathrm{RK}} + 228N_S^{2} + 153N_S^{3}}{\lvert\mathit{key}\rvert} + \frac{22N_S q_{\mathrm{RK}} + 4N_S + 122N_S^{2} q_{\mathrm{RK}} + 74N_S^{2} + 378N_S^{3}}{\lvert Z\rvert}
 ```
 
 GDH問題への帰着の実行時間$`t^{\prime}`$は次のとおりである。
 
 ```math
-\begin{aligned}
-t^{\prime} &= t + (2N_S q_{\mathrm{RK}} + 9N_S + 3) t_{\exp} + (2N_S q_{\mathrm{RK}} + 4N_S) t_{\mathrm{mult}} + (q_{\mathrm{CK}} + 4N_S) t_{\mathrm{KDF_{CK}}} \\
-&\quad + 5N_S t_{\pi_1}^{\mathrm{RK}} + 5N_S t_{\pi_2}^{\mathrm{RK}} + 4N_S t_{\pi_1}^{\mathrm{CK}}
-\end{aligned}
+t^{\prime} = t + (2N_S q_{\mathrm{RK}} + 9N_S + 3) t_{\exp} + (2N_S q_{\mathrm{RK}} + 4N_S) t_{\mathrm{mult}} + (q_{\mathrm{CK}} + 4N_S) t_{\mathrm{KDF_{CK}}} + 5N_S t_{\pi_1}^{\mathrm{RK}} + 5N_S t_{\pi_2}^{\mathrm{RK}} + 4N_S t_{\pi_1}^{\mathrm{CK}}
 ```
 
 ### $`\mathrm{RK}_{1}`$のFS（non-deduction）
@@ -165,20 +131,13 @@ t^{\prime} &= t + (2N_S q_{\mathrm{RK}} + 9N_S + 3) t_{\exp} + (2N_S q_{\mathrm{
 `rk1_fs_nondeduction.ocv`
 
 ```math
-\begin{aligned}
-&4N_S\,P_{\mathrm{GDH}}(t^{\prime}, 7q_{\mathrm{RK}}) + 4N_S\,P_{\mathrm{rerand}} \\
-&\quad+ \frac{10N_S q_{\mathrm{RK}}^{2} + 32N_S q_{\mathrm{RK}} + N_S q_{\mathrm{G}} + 23N_S + 70N_S^{2} q_{\mathrm{RK}} + 98N_S^{2} + 119N_S^{3}}{\lvert\mathit{key}\rvert} \\[1ex]
-&\quad+ \frac{5N_S q_{\mathrm{RK}} + 8N_S + 30N_S^{2} q_{\mathrm{RK}} + N_S^{2} + 35N_S^{3}}{\lvert Z\rvert}
-\end{aligned}
+4N_S\,P_{\mathrm{GDH}}(t^{\prime}, 7q_{\mathrm{RK}}) + 4N_S\,P_{\mathrm{rerand}} + \frac{10N_S q_{\mathrm{RK}}^{2} + 32N_S q_{\mathrm{RK}} + N_S q_{\mathrm{G}} + 23N_S + 70N_S^{2} q_{\mathrm{RK}} + 98N_S^{2} + 119N_S^{3}}{\lvert\mathit{key}\rvert} + \frac{5N_S q_{\mathrm{RK}} + 8N_S + 30N_S^{2} q_{\mathrm{RK}} + N_S^{2} + 35N_S^{3}}{\lvert Z\rvert}
 ```
 
 GDH問題への帰着の実行時間$`t^{\prime}`$は次のとおりである。
 
 ```math
-\begin{aligned}
-t^{\prime} &= t + (11N_S + 3) t_{\exp} + 3N_S t_{\mathrm{mult}} \\
-&\quad + 5N_S t_{\pi_1}^{\mathrm{RK}} + 5N_S t_{\pi_2}^{\mathrm{RK}} + 4N_S t_{\pi_1}^{\mathrm{CK}}
-\end{aligned}
+t^{\prime} = t + (11N_S + 3) t_{\exp} + 3N_S t_{\mathrm{mult}} + 5N_S t_{\pi_1}^{\mathrm{RK}} + 5N_S t_{\pi_2}^{\mathrm{RK}} + 4N_S t_{\pi_1}^{\mathrm{CK}}
 ```
 
 ### $`\mathrm{MK}_{2,0}`$のFS（RoR）
@@ -186,10 +145,7 @@ t^{\prime} &= t + (11N_S + 3) t_{\exp} + 3N_S t_{\mathrm{mult}} \\
 `mk2_fs_ror.ocv`
 
 ```math
-\begin{aligned}
-&\frac{14N_S q_{\mathrm{RK}}^{2} + 16N_S q_{\mathrm{RK}} + 2N_S + 124N_S^{2} q_{\mathrm{RK}} + 12N_S^{2} q_{\mathrm{CK}} + 136N_S^{2} + 212N_S^{3}}{\lvert\mathit{key}\rvert} \\[1ex]
-&\quad+ \frac{48N_S^{2} q_{\mathrm{RK}} + 2N_S^{2} + 48N_S^{3}}{\lvert Z\rvert}
-\end{aligned}
+\frac{14N_S q_{\mathrm{RK}}^{2} + 16N_S q_{\mathrm{RK}} + 2N_S + 124N_S^{2} q_{\mathrm{RK}} + 12N_S^{2} q_{\mathrm{CK}} + 136N_S^{2} + 212N_S^{3}}{\lvert\mathit{key}\rvert} + \frac{48N_S^{2} q_{\mathrm{RK}} + 2N_S^{2} + 48N_S^{3}}{\lvert Z\rvert}
 ```
 
 ### $`\mathrm{MK}_{2,0}`$のPCS（RoR）
@@ -197,20 +153,13 @@ t^{\prime} &= t + (11N_S + 3) t_{\exp} + 3N_S t_{\mathrm{mult}} \\
 `mk2_pcs_ror.ocv`
 
 ```math
-\begin{aligned}
-&8N_S\,P_{\mathrm{GDH}}(t^{\prime}, 5q_{\mathrm{RK}}) + 8N_S\,P_{\mathrm{rerand}} \\
-&\quad+ \frac{10N_S q_{\mathrm{RK}}^{2} + 30N_S q_{\mathrm{RK}} + 4N_S + 144N_S^{2} q_{\mathrm{RK}} + 4N_S^{2} q_{\mathrm{CK}} + 224N_S^{2} + 299N_S^{3}}{\lvert\mathit{key}\rvert} \\[1ex]
-&\quad+ \frac{2N_S q_{\mathrm{RK}} + 6N_S + 68N_S^{2} q_{\mathrm{RK}} + 24N_S^{2} + 139N_S^{3}}{\lvert Z\rvert}
-\end{aligned}
+8N_S\,P_{\mathrm{GDH}}(t^{\prime}, 5q_{\mathrm{RK}}) + 8N_S\,P_{\mathrm{rerand}} + \frac{10N_S q_{\mathrm{RK}}^{2} + 30N_S q_{\mathrm{RK}} + 4N_S + 144N_S^{2} q_{\mathrm{RK}} + 4N_S^{2} q_{\mathrm{CK}} + 224N_S^{2} + 299N_S^{3}}{\lvert\mathit{key}\rvert} + \frac{2N_S q_{\mathrm{RK}} + 6N_S + 68N_S^{2} q_{\mathrm{RK}} + 24N_S^{2} + 139N_S^{3}}{\lvert Z\rvert}
 ```
 
 GDH問題への帰着の実行時間$`t^{\prime}`$は次のとおりである。
 
 ```math
-\begin{aligned}
-t^{\prime} &= t + (10N_S + 3) t_{\exp} + 3N_S t_{\mathrm{mult}} \\
-&\quad + 5N_S t_{\pi_1}^{\mathrm{RK}} + 5N_S t_{\pi_2}^{\mathrm{RK}} + 4N_S t_{\pi_1}^{\mathrm{CK}} + N_S t_{\pi_2}^{\mathrm{CK}}
-\end{aligned}
+t^{\prime} = t + (10N_S + 3) t_{\exp} + 3N_S t_{\mathrm{mult}} + 5N_S t_{\pi_1}^{\mathrm{RK}} + 5N_S t_{\pi_2}^{\mathrm{RK}} + 4N_S t_{\pi_1}^{\mathrm{CK}} + N_S t_{\pi_2}^{\mathrm{CK}}
 ```
 
 ### $`\mathrm{CK}_{2,0}`$のPCS（後の鍵の漏洩を禁止したRoR）
@@ -218,20 +167,13 @@ t^{\prime} &= t + (10N_S + 3) t_{\exp} + 3N_S t_{\mathrm{mult}} \\
 `ck2_pcs_ror.ocv`
 
 ```math
-\begin{aligned}
-&4N_S\,P_{\mathrm{GDH}}(t^{\prime}, 2q_{\mathrm{RK}}) + 6N_S\,P_{\mathrm{rerand}} \\
-&\quad+ \frac{8N_S q_{\mathrm{RK}}^{2} + 22N_S q_{\mathrm{RK}} + 4N_S + 174N_S^{2} q_{\mathrm{RK}} + 194N_S^{2} + 384N_S^{3}}{\lvert\mathit{key}\rvert} \\[1ex]
-&\quad+ \frac{116N_S^{2} q_{\mathrm{RK}} + 8N_S^{2} + 134N_S^{3}}{\lvert Z\rvert}
-\end{aligned}
+4N_S\,P_{\mathrm{GDH}}(t^{\prime}, 2q_{\mathrm{RK}}) + 6N_S\,P_{\mathrm{rerand}} + \frac{8N_S q_{\mathrm{RK}}^{2} + 22N_S q_{\mathrm{RK}} + 4N_S + 174N_S^{2} q_{\mathrm{RK}} + 194N_S^{2} + 384N_S^{3}}{\lvert\mathit{key}\rvert} + \frac{116N_S^{2} q_{\mathrm{RK}} + 8N_S^{2} + 134N_S^{3}}{\lvert Z\rvert}
 ```
 
 GDH問題への帰着の実行時間$`t^{\prime}`$は次のとおりである。
 
 ```math
-\begin{aligned}
-t^{\prime} &= t + (10N_S + 2) t_{\exp} + 3N_S t_{\mathrm{mult}} \\
-&\quad + 5N_S t_{\pi_1}^{\mathrm{RK}} + 5N_S t_{\pi_2}^{\mathrm{RK}} + 4N_S t_{\pi_1}^{\mathrm{CK}}
-\end{aligned}
+t^{\prime} = t + (10N_S + 2) t_{\exp} + 3N_S t_{\mathrm{mult}} + 5N_S t_{\pi_1}^{\mathrm{RK}} + 5N_S t_{\pi_2}^{\mathrm{RK}} + 4N_S t_{\pi_1}^{\mathrm{CK}}
 ```
 
 ### $`\mathrm{CK}_{2,0}`$のPCS（non-deduction）
@@ -239,20 +181,13 @@ t^{\prime} &= t + (10N_S + 2) t_{\exp} + 3N_S t_{\mathrm{mult}} \\
 `ck2_pcs_nondeduction.ocv`
 
 ```math
-\begin{aligned}
-&4N_S\,P_{\mathrm{GDH}}(t^{\prime}, 6q_{\mathrm{RK}}) + 4N_S\,P_{\mathrm{rerand}} \\
-&\quad+ \frac{7N_S q_{\mathrm{RK}}^{2} + 39N_S q_{\mathrm{RK}} + N_S q_{\mathrm{G}} + 41N_S + 65N_S^{2} q_{\mathrm{RK}} + N_S^{2} q_{\mathrm{CK}} + 80N_S^{2} + 106N_S^{3}}{\lvert\mathit{key}\rvert} \\[1ex]
-&\quad+ \frac{2N_S q_{\mathrm{RK}} + 8N_S + 31N_S^{2} q_{\mathrm{RK}} + N_S^{2} + 34N_S^{3}}{\lvert Z\rvert}
-\end{aligned}
+4N_S\,P_{\mathrm{GDH}}(t^{\prime}, 6q_{\mathrm{RK}}) + 4N_S\,P_{\mathrm{rerand}} + \frac{7N_S q_{\mathrm{RK}}^{2} + 39N_S q_{\mathrm{RK}} + N_S q_{\mathrm{G}} + 41N_S + 65N_S^{2} q_{\mathrm{RK}} + N_S^{2} q_{\mathrm{CK}} + 80N_S^{2} + 106N_S^{3}}{\lvert\mathit{key}\rvert} + \frac{2N_S q_{\mathrm{RK}} + 8N_S + 31N_S^{2} q_{\mathrm{RK}} + N_S^{2} + 34N_S^{3}}{\lvert Z\rvert}
 ```
 
 GDH問題への帰着の実行時間$`t^{\prime}`$は次のとおりである。
 
 ```math
-\begin{aligned}
-t^{\prime} &= t + (11N_S + 3) t_{\exp} + 3N_S t_{\mathrm{mult}} \\
-&\quad + 5N_S t_{\pi_1}^{\mathrm{RK}} + 5N_S t_{\pi_2}^{\mathrm{RK}} + 4N_S t_{\pi_1}^{\mathrm{CK}}
-\end{aligned}
+t^{\prime} = t + (11N_S + 3) t_{\exp} + 3N_S t_{\mathrm{mult}} + 5N_S t_{\pi_1}^{\mathrm{RK}} + 5N_S t_{\pi_2}^{\mathrm{RK}} + 4N_S t_{\pi_1}^{\mathrm{CK}}
 ```
 
 ### $`\mathrm{RK}_{2}`$のPCS（後の鍵の漏洩を禁止したRoR）
@@ -260,20 +195,13 @@ t^{\prime} &= t + (11N_S + 3) t_{\exp} + 3N_S t_{\mathrm{mult}} \\
 `rk2_pcs_ror.ocv`
 
 ```math
-\begin{aligned}
-&4N_S\,P_{\mathrm{GDH}}(t^{\prime}, 2q_{\mathrm{RK}}) + 6N_S\,P_{\mathrm{rerand}} \\
-&\quad+ \frac{8N_S q_{\mathrm{RK}}^{2} + 22N_S q_{\mathrm{RK}} + 4N_S + 174N_S^{2} q_{\mathrm{RK}} + 194N_S^{2} + 384N_S^{3}}{\lvert\mathit{key}\rvert} \\[1ex]
-&\quad+ \frac{116N_S^{2} q_{\mathrm{RK}} + 8N_S^{2} + 134N_S^{3}}{\lvert Z\rvert}
-\end{aligned}
+4N_S\,P_{\mathrm{GDH}}(t^{\prime}, 2q_{\mathrm{RK}}) + 6N_S\,P_{\mathrm{rerand}} + \frac{8N_S q_{\mathrm{RK}}^{2} + 22N_S q_{\mathrm{RK}} + 4N_S + 174N_S^{2} q_{\mathrm{RK}} + 194N_S^{2} + 384N_S^{3}}{\lvert\mathit{key}\rvert} + \frac{116N_S^{2} q_{\mathrm{RK}} + 8N_S^{2} + 134N_S^{3}}{\lvert Z\rvert}
 ```
 
 GDH問題への帰着の実行時間$`t^{\prime}`$は次のとおりである。
 
 ```math
-\begin{aligned}
-t^{\prime} &= t + (10N_S + 2) t_{\exp} + 3N_S t_{\mathrm{mult}} \\
-&\quad + 5N_S t_{\pi_1}^{\mathrm{RK}} + 5N_S t_{\pi_2}^{\mathrm{RK}} + 4N_S t_{\pi_1}^{\mathrm{CK}}
-\end{aligned}
+t^{\prime} = t + (10N_S + 2) t_{\exp} + 3N_S t_{\mathrm{mult}} + 5N_S t_{\pi_1}^{\mathrm{RK}} + 5N_S t_{\pi_2}^{\mathrm{RK}} + 4N_S t_{\pi_1}^{\mathrm{CK}}
 ```
 
 ### $`\mathrm{RK}_{2}`$のPCS（non-deduction）
@@ -281,20 +209,13 @@ t^{\prime} &= t + (10N_S + 2) t_{\exp} + 3N_S t_{\mathrm{mult}} \\
 `rk2_pcs_nondeduction.ocv`
 
 ```math
-\begin{aligned}
-&4N_S\,P_{\mathrm{GDH}}(t^{\prime}, 6q_{\mathrm{RK}}) + 4N_S\,P_{\mathrm{rerand}} \\
-&\quad+ \frac{7N_S q_{\mathrm{RK}}^{2} + 39N_S q_{\mathrm{RK}} + N_S q_{\mathrm{G}} + 38N_S + 65N_S^{2} q_{\mathrm{RK}} + 84N_S^{2} + 106N_S^{3}}{\lvert\mathit{key}\rvert} \\[1ex]
-&\quad+ \frac{2N_S q_{\mathrm{RK}} + 8N_S + 31N_S^{2} q_{\mathrm{RK}} + N_S^{2} + 35N_S^{3}}{\lvert Z\rvert}
-\end{aligned}
+4N_S\,P_{\mathrm{GDH}}(t^{\prime}, 6q_{\mathrm{RK}}) + 4N_S\,P_{\mathrm{rerand}} + \frac{7N_S q_{\mathrm{RK}}^{2} + 39N_S q_{\mathrm{RK}} + N_S q_{\mathrm{G}} + 38N_S + 65N_S^{2} q_{\mathrm{RK}} + 84N_S^{2} + 106N_S^{3}}{\lvert\mathit{key}\rvert} + \frac{2N_S q_{\mathrm{RK}} + 8N_S + 31N_S^{2} q_{\mathrm{RK}} + N_S^{2} + 35N_S^{3}}{\lvert Z\rvert}
 ```
 
 GDH問題への帰着の実行時間$`t^{\prime}`$は次のとおりである。
 
 ```math
-\begin{aligned}
-t^{\prime} &= t + (11N_S + 3) t_{\exp} + 3N_S t_{\mathrm{mult}} \\
-&\quad + 5N_S t_{\pi_1}^{\mathrm{RK}} + 5N_S t_{\pi_2}^{\mathrm{RK}} + 4N_S t_{\pi_1}^{\mathrm{CK}}
-\end{aligned}
+t^{\prime} = t + (11N_S + 3) t_{\exp} + 3N_S t_{\mathrm{mult}} + 5N_S t_{\pi_1}^{\mathrm{RK}} + 5N_S t_{\pi_2}^{\mathrm{RK}} + 4N_S t_{\pi_1}^{\mathrm{CK}}
 ```
 
 ### $`\mathrm{RK}_{3}`$のPCS（RoR）
@@ -302,20 +223,13 @@ t^{\prime} &= t + (11N_S + 3) t_{\exp} + 3N_S t_{\mathrm{mult}} \\
 `rk3_pcs_ror.ocv`
 
 ```math
-\begin{aligned}
-&8N_S\,P_{\mathrm{GDH}}(t^{\prime}, 3q_{\mathrm{RK}}) + 8N_S\,P_{\mathrm{rerand}} \\
-&\quad+ \frac{18N_S q_{\mathrm{RK}}^{2} + 24N_S q_{\mathrm{RK}} + 12N_S + 168N_S^{2} q_{\mathrm{RK}} + 202N_S^{2} + 271N_S^{3}}{\lvert\mathit{key}\rvert} \\[1ex]
-&\quad+ \frac{4N_S + 70N_S^{2} q_{\mathrm{RK}} + 58N_S^{2} + 168N_S^{3}}{\lvert Z\rvert}
-\end{aligned}
+8N_S\,P_{\mathrm{GDH}}(t^{\prime}, 3q_{\mathrm{RK}}) + 8N_S\,P_{\mathrm{rerand}} + \frac{18N_S q_{\mathrm{RK}}^{2} + 24N_S q_{\mathrm{RK}} + 12N_S + 168N_S^{2} q_{\mathrm{RK}} + 202N_S^{2} + 271N_S^{3}}{\lvert\mathit{key}\rvert} + \frac{4N_S + 70N_S^{2} q_{\mathrm{RK}} + 58N_S^{2} + 168N_S^{3}}{\lvert Z\rvert}
 ```
 
 GDH問題への帰着の実行時間$`t^{\prime}`$は次のとおりである。
 
 ```math
-\begin{aligned}
-t^{\prime} &= t + (10N_S + 3) t_{\exp} + 4N_S t_{\mathrm{mult}} \\
-&\quad + 5N_S t_{\pi_1}^{\mathrm{RK}} + 5N_S t_{\pi_2}^{\mathrm{RK}} + 4N_S t_{\pi_1}^{\mathrm{CK}}
-\end{aligned}
+t^{\prime} = t + (10N_S + 3) t_{\exp} + 4N_S t_{\mathrm{mult}} + 5N_S t_{\pi_1}^{\mathrm{RK}} + 5N_S t_{\pi_2}^{\mathrm{RK}} + 4N_S t_{\pi_1}^{\mathrm{CK}}
 ```
 
 ### $`\mathrm{CK}_{3,0}`$のPCS（RoR）
@@ -323,18 +237,11 @@ t^{\prime} &= t + (10N_S + 3) t_{\exp} + 4N_S t_{\mathrm{mult}} \\
 `ck3_pcs_ror.ocv`
 
 ```math
-\begin{aligned}
-&8N_S\,P_{\mathrm{GDH}}(t^{\prime}, 3q_{\mathrm{RK}}) + 8N_S\,P_{\mathrm{rerand}} \\
-&\quad+ \frac{18N_S q_{\mathrm{RK}}^{2} + 24N_S q_{\mathrm{RK}} + 12N_S + 168N_S^{2} q_{\mathrm{RK}} + 202N_S^{2} + 271N_S^{3}}{\lvert\mathit{key}\rvert} \\[1ex]
-&\quad+ \frac{4N_S + 70N_S^{2} q_{\mathrm{RK}} + 58N_S^{2} + 168N_S^{3}}{\lvert Z\rvert}
-\end{aligned}
+8N_S\,P_{\mathrm{GDH}}(t^{\prime}, 3q_{\mathrm{RK}}) + 8N_S\,P_{\mathrm{rerand}} + \frac{18N_S q_{\mathrm{RK}}^{2} + 24N_S q_{\mathrm{RK}} + 12N_S + 168N_S^{2} q_{\mathrm{RK}} + 202N_S^{2} + 271N_S^{3}}{\lvert\mathit{key}\rvert} + \frac{4N_S + 70N_S^{2} q_{\mathrm{RK}} + 58N_S^{2} + 168N_S^{3}}{\lvert Z\rvert}
 ```
 
 GDH問題への帰着の実行時間$`t^{\prime}`$は次のとおりである。
 
 ```math
-\begin{aligned}
-t^{\prime} &= t + (10N_S + 3) t_{\exp} + 4N_S t_{\mathrm{mult}} \\
-&\quad + 5N_S t_{\pi_1}^{\mathrm{RK}} + 5N_S t_{\pi_2}^{\mathrm{RK}} + 4N_S t_{\pi_1}^{\mathrm{CK}}
-\end{aligned}
+t^{\prime} = t + (10N_S + 3) t_{\exp} + 4N_S t_{\mathrm{mult}} + 5N_S t_{\pi_1}^{\mathrm{RK}} + 5N_S t_{\pi_2}^{\mathrm{RK}} + 4N_S t_{\pi_1}^{\mathrm{CK}}
 ```
